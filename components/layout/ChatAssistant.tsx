@@ -19,7 +19,7 @@ function ChatIcon({ size = 26 }: { size?: number }) {
   );
 }
 
-/** Floating AI assistant. Answers come from /api/chat, grounded in the site's own service and pricing data. */
+/** Floating assistant. Answers come from /api/chat, grounded in the site's own service and pricing data. */
 export function ChatAssistant({ devNotice = false }: { devNotice?: boolean }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: GREETING }, ...(devNotice ? [{ role: "assistant" as const, content: "Setup note (only shown in development): add ANTHROPIC_API_KEY to .env.local to enable answers." }] : [])]);
@@ -60,7 +60,7 @@ export function ChatAssistant({ devNotice = false }: { devNotice?: boolean }) {
           <motion.div role="dialog" aria-label="Nexora assistant" initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.97 }} transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }} className="glass fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] right-4 z-[70] flex h-[min(560px,calc(100dvh-8rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl">
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
               <span className="grid size-9 place-items-center rounded-full bg-accent text-white"><ChatIcon size={18} /></span>
-              <div className="flex-1"><p className="font-heading text-[15px] font-bold leading-tight">Nexora Assistant</p><p className="flex items-center gap-1.5 text-xs text-muted"><i className="block size-1.5 rounded-full bg-emerald-400" />AI · replies instantly</p></div>
+              <div className="flex-1"><p className="font-heading text-[15px] font-bold leading-tight">Nexora Assistant</p><p className="flex items-center gap-1.5 text-xs text-muted"><i className="block size-1.5 rounded-full bg-emerald-400" />Instant answers</p></div>
               <button onClick={() => setOpen(false)} aria-label="Close assistant" className="grid size-9 place-items-center rounded-full border border-line hover:border-accent"><X size={16} /></button>
             </div>
             <div data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-4" aria-live="polite">
@@ -76,7 +76,7 @@ export function ChatAssistant({ devNotice = false }: { devNotice?: boolean }) {
                 <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} maxLength={600} placeholder="Ask a question…" aria-label="Your question" className="min-w-0 flex-1 rounded-full border border-line bg-transparent px-4 py-2.5 text-[15px] placeholder:text-muted focus:border-accent focus:outline-none" />
                 <button type="submit" disabled={loading || !input.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white disabled:opacity-50"><Send size={16} /></button>
               </div>
-              <p className="mt-2 px-1 text-[11px] text-muted">AI assistant; answers may be imperfect. For quotes, use the <Link href="/contact" className="underline">contact form</Link>.</p>
+              <p className="mt-2 px-1 text-[11px] text-muted">Answers are based on our website information. For quotes, use the <Link href="/contact" className="underline">contact form</Link>.</p>
             </form>
           </motion.div>
         )}

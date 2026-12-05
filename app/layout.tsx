@@ -9,8 +9,8 @@ import { CustomCursor } from "@/components/layout/CustomCursor";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ChatAssistant } from "@/components/layout/ChatAssistant";
 
-// The assistant needs an API key. Visitors never see a broken widget: it only renders when configured (always in development).
-const assistantOn = !!process.env.ANTHROPIC_API_KEY || process.env.NODE_ENV === "development";
+// The assistant is always shown. With ANTHROPIC_API_KEY it uses AI; without it, it answers from the site's own data.
+const assistantOn = true;
 
 // Runs before first paint: shows the intro once per session, never for reduced motion.
 const introScript = `try{if((!sessionStorage.getItem("nx-intro")||/[?&]intro\b/.test(location.search))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="1"}catch(e){}`;
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IntroLoader />
         <CustomCursor />
         <SmoothScroll />
-        {assistantOn && <ChatAssistant devNotice={!process.env.ANTHROPIC_API_KEY} />}
+        {assistantOn && <ChatAssistant />}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
         <Navbar />
         <div id="main">{children}</div>
